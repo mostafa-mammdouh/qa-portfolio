@@ -50,17 +50,17 @@
   {
     "repo": "manual-testing-portfolio",
     "name": "A manual test plan for SauceDemo",
-    "description": "I followed one shopper from a failed login to a completed order. The plan covers 55 checks, including what happens when the shopper removes the very last item.",
-    "arch": "The plan pairs risks with numbered cases. A Chromium script replays the steps and records what happened alongside what I expected. The exploratory session is still open.",
+    "description": "A shopper removes a bike light in one tab. Ten seconds later, the other tab still shows $43.18. Refreshing brings the total down to $32.39. The 55 single-tab checks all passed.",
+    "arch": "The test plan maps risks to numbered checks. A Chromium script replays them in order. A separate agent-led investigation compared two tabs and stopped before submission. The screenshots show a stale review. What the store would charge is still unknown.",
     "command": "npm ci && npx playwright install --with-deps chromium && npm test",
     "coverage": "Chromium · SauceDemo · Sequential replay",
-    "seconds": 52,
+    "seconds": 50,
     "date": "2026-12-18",
     "live": true,
     "pass": 55,
     "fail": 0,
     "skip": 0,
-    "run": "https://github.com/mostafa-mammdouh/manual-testing-portfolio/actions/runs/50322298365",
-    "duration": "52s"
+    "run": "https://github.com/mostafa-mammdouh/manual-testing-portfolio/actions/runs/50337926235",
+    "duration": "50s"
   }
 ]

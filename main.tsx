@@ -151,10 +151,60 @@ function App() {
         </section>
         <section id="projects">
           <h2>Selected projects</h2>
-          <p>
-            These are public demo apps. You can run the tests yourself or open a
-            report to see what happened.
-          </p>
+          <div className="split tour" id="walkthrough">
+            <div>
+              <div className="kicker">Video walkthrough · 1 min 11 sec</div>
+              <h3>What can a passing test miss?</h3>
+              <p>
+                Watch a guest cart test run, see how the Java suite checks a
+                booking change, and compare two tabs that disagree about the
+                same order.
+              </p>
+              <details>
+                <summary>
+                  Read the walkthrough <Plus />
+                </summary>
+                <p>
+                  In the Chromium recording, Playwright adds three tops at Rs.
+                  500 each and reloads the cart. The test verifies the product,
+                  quantity, unit price and Rs. 1500 total.
+                </p>
+                <p>
+                  Selenium removes a bike light before checkout and checks the
+                  backpack subtotal of $29.99, tax of $2.40 and total of $32.39.
+                  REST Assured adds breakfast to a booking and compares the
+                  PATCH response with the expected record and a fresh GET.
+                </p>
+                <p>
+                  On Android, a Pixel Launcher dialog hid the menu. Appium
+                  selects Wait for that specific dialog, then verifies Animation
+                  and Buttons in the demo app.
+                </p>
+                <p>
+                  In a separate two-tab investigation, one checkout still showed
+                  $43.18 ten seconds after removal in another tab. Reloading
+                  corrected it to $32.39. No order was submitted. This finding
+                  sits outside the 98 passing executions in the recorded
+                  reports.
+                </p>
+              </details>
+              <a href="./qa-walkthrough.mp4" className="tour-download" download>
+                Download video (MP4) ↓
+              </a>
+            </div>
+            <video
+              controls
+              muted
+              playsInline
+              preload="none"
+              poster="./portfolio-cover.png"
+              width="1600"
+              height="900"
+              aria-label="QA project walkthrough with on-screen explanations and no audio"
+            >
+              <source src="./qa-walkthrough.mp4" type="video/mp4" />
+            </video>
+          </div>
           <div className="projects">
             {reports.map((r, i) => (
               <article className="project" key={r.repo}>
@@ -188,9 +238,14 @@ function App() {
                   {r.live && <a href={gh + "/" + r.repo}>GitHub ↗</a>}
                   <a href={"./" + i + ".html"}>Test report ↗</a>
                   {i === 3 && (
-                    <a href={gh + "/" + r.repo + "/blob/main/QA.md"}>
-                      Test plan ↗
-                    </a>
+                    <>
+                      <a href={gh + "/" + r.repo + "/blob/main/QA.md"}>
+                        Test plan ↗
+                      </a>
+                      <a href={gh + "/" + r.repo + "/blob/main/EXPLORATION.md"}>
+                        Two-tab investigation ↗
+                      </a>
+                    </>
                   )}
                 </div>
               </article>

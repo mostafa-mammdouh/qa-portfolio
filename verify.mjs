@@ -107,11 +107,21 @@ try {
     `${verifiedPasses} passed`,
   );
   await reportPage.close();
+  const tour = p.locator("#walkthrough video");
+  const media = await tour.evaluate(async (video) => {
+    await video.play();
+    video.pause();
+    return [video.videoWidth, video.videoHeight, Math.round(video.duration)];
+  });
+  assert.deepEqual(media, [1600, 900, 71]);
+  const clip = p.waitForEvent("download");
+  await p.locator(".tour-download").click();
+  assert.equal((await clip).suggestedFilename(), "qa-walkthrough.mp4");
   const download = p.waitForEvent("download");
   await p.locator("a[download]").first().click();
   assert.equal((await download).suggestedFilename(), "Mostafa-Mamdouh.pdf");
   assert.deepEqual(errors, []);
-  console.log("Passed layout, axe, anchors, local assets and CV download");
+  console.log("Passed layout, axe, links, video playback, MP4 and CV downloads");
 } finally {
   await b.close();
   await server?.close();
