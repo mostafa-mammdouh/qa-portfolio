@@ -9,13 +9,14 @@ td:last-child,a{color:#7be4cc}table{width:100%;border-collapse:collapse}p{max-wi
 @media(max-width:560px){th,td{padding:10px 3px;font-size:13px}}
 </style></head><body><main>
 <p>Mostafa Mamdouh · GitHub Actions · 2026-12-18 UTC</p><h1>Booking changes with REST Assured</h1>
-<p><b>6 passed · 0 failed · 0 skipped</b></p><p>Job duration including setup · 13s</p>
-<p>The three roundTrip cases each create, update and remove a separate booking.</p><p><a href="https://github.com/mostafa-mammdouh/rest-assured-api-framework/actions/runs/50322466024">View workflow run</a> · <a href="https://github.com/mostafa-mammdouh/rest-assured-api-framework/tree/373eb8b90378e9adbcb3579b3aad08a4385f88c2">Tested source</a></p>
+<p><b>7 passed · 0 failed · 0 skipped</b></p><p>Job duration including setup · 15s</p>
+<p>Three bookings start at prices of 0, 1 and 275. A fourth test requests breakfast and checks that the price, deposit, guest and dates stay the same in both the response and a fresh read.</p><p><a href="https://github.com/mostafa-mammdouh/rest-assured-api-framework/actions/runs/50327889437">View workflow run</a> · <a href="https://github.com/mostafa-mammdouh/rest-assured-api-framework/tree/44d83c9c09712a171c4b4954b687ea2bdf101cc4">Tested source</a></p>
 <table><thead><tr><th>Check</th><th>Target</th><th>Time</th><th>Status</th></tr></thead><tbody>
-<tr><td>catalog</td><td>Restful Booker</td><td>1.685s</td><td>passed</td></tr>
-<tr><td>denied</td><td>Restful Booker</td><td>0.214s</td><td>passed</td></tr>
-<tr><td>missing</td><td>Restful Booker</td><td>0.043s</td><td>passed</td></tr>
-<tr><td>roundTrip[0](1)</td><td>Restful Booker</td><td>0.496s</td><td>passed</td></tr>
-<tr><td>roundTrip[1](2)</td><td>Restful Booker</td><td>0.34s</td><td>passed</td></tr>
-<tr><td>roundTrip[275](3)</td><td>Restful Booker</td><td>0.316s</td><td>passed</td></tr>
+<tr><td>catalog</td><td>Restful Booker</td><td>2.15s</td><td>passed</td></tr>
+<tr><td>changeRequestKeepsPriceAndDates</td><td>Restful Booker</td><td>0.814s</td><td>passed</td></tr>
+<tr><td>denied</td><td>Restful Booker</td><td>0.055s</td><td>passed</td></tr>
+<tr><td>missing</td><td>Restful Booker</td><td>0.052s</td><td>passed</td></tr>
+<tr><td>roundTrip[0](1)</td><td>Restful Booker</td><td>0.351s</td><td>passed</td></tr>
+<tr><td>roundTrip[1](2)</td><td>Restful Booker</td><td>0.355s</td><td>passed</td></tr>
+<tr><td>roundTrip[275](3)</td><td>Restful Booker</td><td>0.352s</td><td>passed</td></tr>
 </tbody></table></main></body></html>

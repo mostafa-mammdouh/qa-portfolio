@@ -173,7 +173,7 @@ function App() {
                         [
                           "Completed SauceDemo purchase",
                           "Search results for Blue Top",
-                          "Six passing booking API checks",
+                          "Booking API report showing full and partial updates",
                           "SauceDemo order review before purchase",
                         ][i]
                       }

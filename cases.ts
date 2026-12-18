@@ -31,8 +31,8 @@ export const cases = [
     paragraphs: [
       "In the Java demo, the API tests create bookings while Selenium runs a checkout. If either test closes a session the other one needs, I can’t trust a failure from a parallel run.",
       "The suites share configuration and reporting. Each browser thread has its own driver, and the API client builds a fresh request specification for each call. Before deleting a booking, the test checks that it owns the record.",
-      "In the first CI run, the Appium test timed out looking for Views. I changed it to scroll through the list and check for both Animation and Buttons after opening the menu.",
-      "All eight web and API checks passed alongside the Android check. Keeping the emulator in a separate job lets me see which platform failed without rerunning the others.",
+      "On one Android run, Appium couldn’t find Views, so I made it scroll through the list. When another run timed out, the log showed just one line of text on the screen. It said “Pixel Launcher isn't responding.”",
+      "I let the test choose Wait only on that specific launcher dialog. If the demo app itself freezes, I want to see the failure. The test still has to open Views and find both Animation and Buttons.",
     ],
   },
 ];

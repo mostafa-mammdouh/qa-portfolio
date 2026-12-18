@@ -58,6 +58,8 @@ try {
       assert(r.ok(), href);
       const bytes = await r.body();
       assert(bytes.length > 100);
+      if (href.endsWith(".zip"))
+        assert.equal(bytes.subarray(0, 4).toString("hex"), "504b0304", href);
       if (href.endsWith(".pdf"))
         assert.equal(bytes.subarray(0, 4).toString(), "%PDF");
     }
@@ -66,6 +68,7 @@ try {
   const rows = p.locator(".runs article");
   assert.equal(await rows.count(), 4);
   const reportPage = await c.newPage();
+  let verifiedPasses = 0;
   for (const row of await rows.all()) {
     const project = row.locator("a").first();
     const url = new URL(await project.getAttribute("href"), p.url()).href;
@@ -80,6 +83,7 @@ try {
     );
     const count = parseInt(await row.locator("strong").innerText(), 10);
     assert.equal(await reportPage.locator("tbody tr").count(), count);
+    verifiedPasses += count;
     assert(
       (await reportPage.locator("td:last-child").allTextContents()).every(
         (x) => x === "passed",
@@ -98,6 +102,10 @@ try {
       [],
     );
   }
+  assert.equal(
+    await p.locator(".totals strong").innerText(),
+    `${verifiedPasses} passed`,
+  );
   await reportPage.close();
   const download = p.waitForEvent("download");
   await p.locator("a[download]").first().click();

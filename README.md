@@ -25,4 +25,4 @@ npm run dev
 
 The production preview passed Chromium checks at 320, 390, 768 and 1440 pixels, axe scans at 390 and 1440 pixels, anchor and asset checks and a PDF download on 18 December 2026. Automated checks do not establish full WCAG conformance. Set PUBLIC_URL to run verify.mjs against the deployment. The Pages workflow builds, tests and deploys main.
 
-[Profile README draft](PROFILE.md)
+[Published GitHub profile](https://github.com/mostafa-mammdouh)
