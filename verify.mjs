@@ -21,6 +21,12 @@ try {
     await p.evaluate(() => document.fonts.ready);
     if (width === 1440 || width === 390)
       await p.screenshot({ path: width + ".png" });
+    await p.locator(".note").click();
+    assert.equal(new URL(p.url()).hash, "#checkout");
+    await p
+      .locator("#checkout")
+      .getByText("All 55 checks passed", { exact: false })
+      .waitFor();
     if (width < 768) await p.locator("button").click();
     await p.locator("nav a").first().click();
     assert.equal(new URL(p.url()).hash, "#about");

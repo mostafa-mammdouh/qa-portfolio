@@ -1,47 +1,38 @@
 export const cases = [
-  [
-    "Duplicate refund prevention",
-    "A gateway times out after accepting a refund. A second click could pay the customer twice.",
-    "Correlate the order, request key and gateway reference. Check whether the first attempt committed before the timeout.",
-    "Replay the same request concurrently, then interrupt the response after commit. Keep a separate case for legitimate partial refunds.",
-    "Enforce a unique merchant and request key pair. Persist the response with the ledger entry and reject a different amount under the same key.",
-    "Expect one gateway operation and one ledger debit. Reconcile their amount after delayed callbacks arrive.",
-    "A disabled button helps the customer. The ledger still needs a durable constraint.",
-  ],
-  [
-    "Investigating a flaky checkout",
-    "An intermittent title mismatch makes a release check unreliable.",
-    "Compare the failed title with later assertions. In the SauceDemo replay the overview totals were already correct by the next check.",
-    "Record navigation and repeat under slower rendering. Separate errors in the test from failures in the order flow.",
-    "Wait for the Finish control before reading the title. Keep the exact title assertion and remove any fixed delay.",
-    "The subsequent 55-check replay passed. Repeat under CI load before declaring the flake resolved.",
-    "Wait for a signal unique to the destination screen.",
-  ],
-  [
-    "A critical defect before release",
-    "A candidate build clears the basket when payment is declined. Customers may abandon the order.",
-    "Compare the candidate with the last release using a declined sandbox card. Trace the first cart mutation.",
-    "Block rollout and check decline, cancellation, timeout and successful settlement on both builds.",
-    "Move cart clearing behind confirmed settlement. Keep the previous build available for rollback.",
-    "Verify that declined orders retain their items and retries produce one order. Ask the release owner to sign off on the evidence.",
-    "Define the rollback trigger before the release window.",
-  ],
-  [
-    "API and database validation",
-    "An order reads as paid while the reporting database shows an outstanding balance. Support could request payment again.",
-    "Match the API correlation ID to the write transaction and compare primary and replica timestamps.",
-    "Cover pending, settled and reversed payments with a known fixture and a bounded replication window.",
-    "In a test database, bind the order ID to SELECT SUM(amount_minor) FROM ledger WHERE order_id = ? GROUP BY currency. Compare each currency independently.",
-    "Poll through the agreed consistency window. Fail on a persistent mismatch and retain the event sequence.",
-    "Separate replication delay from an incorrect balance.",
-  ],
-  [
-    "One framework across three platforms",
-    "Shared drivers and data can make parallel tests interfere with each other and obscure failures.",
-    "Map the lifetime of each driver, API fixture and report attachment to its owning test.",
-    "Run API and web classes in parallel. Keep Android in a separate group with its own device allocation.",
-    "Use a thread-local driver factory, page objects and per-request specifications. Attach screenshots before quitting the session.",
-    "Compare smoke and regression outcomes. Verify device cleanup on an emulator before enabling the mobile job.",
-    "Share configuration and reporting while isolating mutable state.",
-  ],
+  {
+    title: "What if someone requests the same refund twice?",
+    paragraphs: [
+      "Suppose a refund goes through, but the page times out. The customer tries again. I’d want to know whether that second click can move money a second time.",
+      "I’d trace the order ID, request key and payment provider’s reference, then repeat the request while the first one is still in progress. I’d also drop the response after the provider accepts the refund and replay the callback.",
+      "I’d expect one ledger entry and one refund at the provider. The service should reuse the same key for a retry, reject a changed amount under that key and reconcile an uncertain result before trying again.",
+      "There’s a catch. Two partial refunds on one order can be legitimate. I’d test that separately so the fix doesn’t block the second one.",
+    ],
+  },
+  {
+    title: "Would I hold a release over a lost shopping cart?",
+    paragraphs: [
+      "Yes, if I could reproduce this scenario on the release candidate. A customer whose card is declined would have to rebuild the entire order to try another card.",
+      "I’d use the same basket and a sandbox card on the previous build and the candidate. I’d share a short recording with the release owner and check when the cart is cleared relative to the payment response.",
+      "If the app clears it as soon as the customer clicks Pay, I’d ask the team to wait for payment confirmation. Then I’d test a decline, a cancellation and a timeout, followed by a successful retry.",
+      "I’d recommend releasing once the basket survives each failed attempt and the successful retry creates exactly one order. Until then, I’d keep the previous build available.",
+    ],
+  },
+  {
+    title: "The API says paid. Why does the balance still show an amount due?",
+    paragraphs: [
+      "A support agent could ask a customer to pay twice. Before reporting a calculation bug, I’d check which database the balance comes from and when it was last updated.",
+      "With a known order in a test environment, I’d follow its correlation ID from the API to the transaction on the primary database. I’d compare that commit time with the reporting replica’s last update.",
+      "I’d sum the signed ledger entries for the order in minor units, grouping by currency. I’d repeat the comparison for a pending payment, a settled one and a reversal.",
+      "If the figures still disagree after the agreed replication window, I’d include the timestamps, amounts and event order in the bug report. That gives the developer a way to distinguish delayed data from a missing entry.",
+    ],
+  },
+  {
+    title: "Which parts of a test framework should be shared?",
+    paragraphs: [
+      "In the Java demo, the API tests create bookings while Selenium runs a checkout. If either test closes a session the other one needs, I can’t trust a failure from a parallel run.",
+      "The suites share configuration and reporting. Each browser thread has its own driver, and the API client builds a fresh request specification for each call. Before deleting a booking, the test checks that it owns the record.",
+      "Both smoke checks and all eight web and API regression checks passed locally. The smoke checks overlap with regression. The Appium test still needs an Android emulator.",
+      "Before adding mobile to the parallel run, I’d deliberately fail a device test and check that the screenshot belongs to that test and the next session starts cleanly.",
+    ],
+  },
 ];

@@ -11,7 +11,7 @@ React --> Vite --> Pages
 public --> Vite
 ```
 
-The React entry point is main.tsx. Stack.tsx draws the illustration, cases.ts stores demonstration scenarios, and public contains the approved CV, local execution snapshots and source archives. Update reports.json together with the HTML snapshots after reviewing new results.
+The React entry point is main.tsx. CheckoutNote.tsx illustrates the timing issue in check 47, cases.ts stores demonstration scenarios, and public contains the approved CV, local execution snapshots and source archives. Update reports.json together with the HTML snapshots after reviewing new results.
 
 ## Build and verify with Node 24
 

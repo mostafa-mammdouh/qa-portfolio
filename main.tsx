@@ -1,22 +1,12 @@
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
-import {
-  ArrowUpRight,
-  ArrowDown,
-  Download,
-  Menu,
-  X,
-  Layers,
-  Monitor,
-  Database,
-  ClipboardCheck,
-  MapPin,
-  Plus,
-} from "lucide-react";
-import { Stack } from "./Stack";
+import { ArrowUpRight, ArrowDown, Download, Menu, X, Plus } from "lucide-react";
+import { CheckoutNote } from "./CheckoutNote";
 import { cases } from "./cases";
 import reports from "./reports.json";
 import "@fontsource-variable/manrope";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/caveat";
 import "./style.css";
 const gh = "https://github.com/mostafa-mammdouh";
 const links = ["About", "Projects", "Case studies", "Reports"];
@@ -64,202 +54,272 @@ function App() {
         </div>
       </header>
       <main id="top" className="wrap">
-        <section className="hero grid md:grid-cols-[56%_44%] items-center">
+        <section className="hero">
           <div>
-            <div className="eyebrow flex items-center gap-3">
-              <i /> Available for opportunities
-            </div>
+            <div className="kicker">Senior Software QA Engineer</div>
             <h1>
               Mostafa
               <br />
-              Mamdouh<span>.</span>
+              Mamdouh
             </h1>
-            <h2>Senior Software QA Engineer</h2>
             <p>
-              I test web, mobile and API workflows, from exploratory sessions to
-              automated regression suites in Java and TypeScript.
+              I’m based in Alexandria, Egypt, and I work remotely with PetroApp.
+              I test web and Android apps, write API tests and help the team
+              decide when a release is ready.
             </p>
             <div className="flex gap-3 flex-wrap">
               <a className="btn primary" href="#projects">
-                View projects <ArrowDown size={17} />
+                See my work <ArrowDown size={17} />
               </a>
               {cv}
             </div>
           </div>
-          <div className="art">
-            <Stack />
-          </div>
+          <CheckoutNote />
         </section>
-        <div className="stats grid grid-cols-2 md:grid-cols-4">
-          {[
-            ["5+", "Years in manual QA"],
-            ["3+", "Years in automation"],
-            ["1+", "Years using REST Assured"],
-            ["Egypt", "Open to remote work"],
-          ].map(([n, t]) => (
-            <div key={t}>
-              <b>
-                {n === "Egypt" && <MapPin />}
-                {n}
-              </b>
-              {t}
-            </div>
-          ))}
-        </div>
-        <section id="about">
-          <h2>About me</h2>
-          <div className="grid md:grid-cols-2 gap-10">
-            <div>
-              <p>
-                At PetroApp, I plan end-to-end tests, build automation and work
-                with developers and product owners to investigate defects. I’ve
-                also taught test design and bug reporting.
-              </p>
-              <h3>Technical skills</h3>
-              {[
-                "Selenium · Java · Appium · Playwright · TypeScript",
-                "REST Assured · Postman · SQL · k6",
-                "TestNG · Maven · Allure · GitHub · Jenkins · CI/CD",
-                "Agile · Jira · Smoke · Regression · Integration · UAT",
-              ].map((x) => (
-                <p key={x}>{x}</p>
-              ))}
-            </div>
-            <div>
-              <h3>Professional experience</h3>
-              {[
-                ["PetroApp", "Software QA Engineer", "Oct 2022 – Present"],
-                ["Flowtechtics", "Software QA Engineer", "Feb – Nov 2022"],
-                ["Nezam", "QA Instructor and Mentor", "Jan 2022 – May 2023"],
-              ].map(([c, r, d]) => (
-                <article key={c}>
-                  <strong>{c}</strong>
-                  <p>
-                    {r} · {d}
-                  </p>
-                </article>
-              ))}
-            </div>
+        <section id="about" className="split">
+          <div>
+            <h2>About me</h2>
+            <p>
+              I’ve spent over five years testing software, including more than
+              three years writing automated tests. I still start with a manual
+              check when I’m trying to understand how a feature behaves.
+            </p>
+            <p>
+              I’ve also taught software testing. One of the things I worked on
+              with students was how to describe a bug clearly enough for someone
+              else to reproduce it.
+            </p>
+            <details>
+              <summary>
+                Tools I use <Plus />
+              </summary>
+              <dl className="skills">
+                {[
+                  [
+                    "Web and Android",
+                    "Selenium with Java, Playwright with Java and TypeScript, Appium",
+                  ],
+                  [
+                    "APIs and data",
+                    "REST Assured (1+ year), Postman, SQL and k6",
+                  ],
+                  [
+                    "Builds and reporting",
+                    "TestNG, Maven, Allure, Git, GitHub, Jenkins and Jira",
+                  ],
+                ].map(([area, tools]) => (
+                  <div key={area}>
+                    <dt>{area}</dt>
+                    <dd>{tools}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          </div>
+          <div>
+            <h2>Experience</h2>
+            {[
+              [
+                "PetroApp",
+                "Software QA Engineer",
+                "Oct 2022 – present",
+                "I built a Selenium framework in Java and helped move UI tests to Playwright. I also maintain Android tests in Appium and automate API checks with REST Assured.",
+              ],
+              [
+                "Flowtechtics",
+                "Software QA Engineer",
+                "Feb – Nov 2022",
+                "I tested web apps across browsers and used Postman to check the structure and content of API responses.",
+              ],
+              [
+                "Nezam",
+                "QA Instructor and Mentor, part time",
+                "Jan 2022 – May 2023",
+                "I taught the ISTQB Foundation syllabus and mentored students as they designed test cases and wrote bug reports.",
+              ],
+            ].map(([company, title, when, story]) => (
+              <article className="role" key={company}>
+                <div className="line">
+                  <h3>{company}</h3>
+                  <span>{when}</span>
+                </div>
+                <strong>{title}</strong>
+                <p>{story}</p>
+              </article>
+            ))}
           </div>
         </section>
         <section id="projects">
-          <h2>Automation & manual testing</h2>
-          <div className="grid md:grid-cols-2 gap-5">
-            {reports.map((r, i) => {
-              const Icon = [Layers, Monitor, Database, ClipboardCheck][i];
-              return (
-                <article key={r.name}>
-                  <Icon color="#53e2c5" />
-                  <h3>{r.name}</h3>
-                  <p>{r.description}</p>
-                  <details>
-                    <summary>
-                      Architecture & execution <Plus />
-                    </summary>
-                    <p>{r.arch}</p>
-                    <code>{r.command}</code>
-                    <a href={"./" + i + ".png"}>
-                      <img
-                        loading="lazy"
-                        alt={r.name + " evidence"}
-                        src={"./" + i + ".png"}
-                      />
+          <h2>Selected projects</h2>
+          <p>
+            These are public demo apps. You can run the tests yourself or open a
+            report to see what happened.
+          </p>
+          <div className="projects">
+            {reports.map((r, i) => (
+              <article className="project" key={r.repo}>
+                <h3>{r.name}</h3>
+                <p>{r.description}</p>
+                <details>
+                  <summary>
+                    How it works and how to run it <Plus />
+                  </summary>
+                  <p>{r.arch}</p>
+                  <code>{r.command}</code>
+                  <a href={"./" + i + ".png"}>
+                    <img
+                      loading="lazy"
+                      alt={
+                        [
+                          "Completed SauceDemo purchase",
+                          "Search results for Blue Top",
+                          "Six passing booking API checks",
+                          "SauceDemo order review before purchase",
+                        ][i]
+                      }
+                      src={"./" + i + ".png"}
+                    />
+                  </a>
+                  <a href={"./" + r.repo + ".zip"} download>
+                    Download source (.zip)
+                  </a>
+                </details>
+                <div className="actions">
+                  {r.live && <a href={gh + "/" + r.repo}>GitHub ↗</a>}
+                  <a href={"./" + i + ".html"}>Test report ↗</a>
+                  {i === 3 && (
+                    <a href={gh + "/" + r.repo + "/blob/main/QA.md"}>
+                      Test plan ↗
                     </a>
-                  </details>
-                  <div className="flex gap-5 mt-5">
-                    <a href={"./" + i + ".html"}>Test report ↗</a>
-                    <a href={"./" + r.repo + ".zip"} download>
-                      Source ↓
-                    </a>
-                    {r.live && <a href={gh + "/" + r.repo}>GitHub ↗</a>}
-                  </div>
-                </article>
-              );
-            })}
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
         <section id="case-studies">
-          <h2>QA case studies</h2>
-          <p>
-            Demonstration scenarios using public demos and hypothetical systems.
-            No employer incidents or customer data.
-          </p>
-          {cases.map(([title, ...body]) => (
-            <details key={title}>
-              <summary>
-                {title}
-                <Plus />
-              </summary>
-              {body.map((x, i) => (
-                <p key={x}>
-                  <strong>
-                    {
-                      [
-                        "Problem and impact",
-                        "Investigation",
-                        "Test strategy",
-                        "Implementation",
-                        "Validation",
-                        "Lesson",
-                      ][i]
-                    }
-                  </strong>{" "}
-                  {x}
-                </p>
+          <h2>Case studies</h2>
+          <article id="checkout" className="split story">
+            <div>
+              <div className="kicker">SauceDemo · Check 47</div>
+              <h3>The total was right. Why was the page title wrong?</h3>
+              <a href="./3.html">See all 55 checks ↗</a>
+            </div>
+            <div>
+              <p>
+                After the script clicked Continue, the test expected “Checkout:
+                Overview” but read “Checkout: Your Information.” That was the
+                previous screen.
+              </p>
+              <p>
+                The clue was in the next few checks. They found the backpack,
+                the $2.40 tax and the $32.39 total. So the order had reached the
+                review screen. The test had read the title too soon.
+              </p>
+              <p>
+                Before reading the title, the test now waits for the Finish
+                button, which only appears on the review screen.
+              </p>
+              <pre>
+                <code>await el("finish").waitFor()</code>
+              </pre>
+              <p>
+                All 55 checks passed on the next run. I kept the original title
+                check so a wrong heading would still fail the test.
+              </p>
+              <a href={gh + "/manual-testing-portfolio/blob/main/replay.cjs"}>
+                Read the replay script ↗
+              </a>
+            </div>
+          </article>
+          <div className="split more">
+            <div>
+              <h3>More testing decisions</h3>
+              <p>
+                The first three are hypothetical scenarios. The last one comes
+                from the Java project above.
+              </p>
+            </div>
+            <div>
+              {cases.map(({ title, paragraphs }) => (
+                <details key={title}>
+                  <summary>
+                    {title}
+                    <Plus />
+                  </summary>
+                  {paragraphs.map((x) => (
+                    <p key={x}>{x}</p>
+                  ))}
+                </details>
               ))}
-            </details>
-          ))}
+            </div>
+          </div>
         </section>
         <section id="reports">
           <h2>Test reports</h2>
           <p>
-            GitHub Actions ran Chromium, Firefox and WebKit.{" "}
+            These local runs include {total} executed checks. {passed} passed,{" "}
+            {total - passed} failed and{" "}
+            {reports.reduce((a, r) => a + r.skip, 0)} were skipped. The pass
+            rate was {((passed / total) * 100).toFixed(0)}% for the checks that
+            ran. The two Java suites share booking tests.
+          </p>
+          <div className="runs">
+            {reports.map((r, i) => (
+              <article key={r.repo}>
+                <div>
+                  <a href={"./" + i + ".html"}>{r.name} ↗</a>
+                  <p>{r.coverage}</p>
+                </div>
+                <div>
+                  <strong>
+                    {r.pass} passed · {r.fail} failed · {r.skip} skipped
+                  </strong>
+                  <p>
+                    {r.seconds}s · {r.date}
+                  </p>
+                </div>
+                <a href={gh + "/" + r.repo + "/actions"}>CI history ↗</a>
+              </article>
+            ))}
+          </div>
+          <p>
+            Firefox crashed locally, so I checked the full Playwright run on
+            GitHub Actions. Across Chromium, Firefox and WebKit,{" "}
             <a
               href={
-                gh + "/playwright-automation-framework/actions/runs/50307427096"
+                gh + "/playwright-automation-framework/actions/runs/50307720101"
               }
             >
-              15 passed, 3 skipped in 24.8s ↗
+              15 checks passed and 3 were skipped
             </a>
+            . The skipped checks need a signed-in account.
           </p>
           <p>
-            {total} executed · {passed} passed · {total - passed} failed ·{" "}
-            {reports.reduce((a, r) => a + r.skip, 0)} skipped ·{" "}
-            {((passed / total) * 100).toFixed(1)}% passed
+            The booking tests ran locally with a demo login. Without that login,
+            GitHub Actions skips the three price cases in each Java suite.
           </p>
-          <p>
-            Latest local runs per suite, including overlapping checks. Follow
-            each workflow for current CI status.
-          </p>
-          {reports.map((r, i) => (
-            <article key={r.repo}>
-              <a href={"./" + i + ".html"}>{r.name} ↗</a>
-              <p>
-                {r.pass} passed · {r.fail} failed · {r.skip} skipped ·{" "}
-                {r.seconds}s · {r.date}
-              </p>
-              {r.coverage}
-              <div className="mt-3">
-                <a href={gh + "/" + r.repo + "/actions"}>CI runs ↗</a>
-              </div>
-            </article>
-          ))}
         </section>
-        <section id="contact">
-          <h2>Get in touch</h2>
-          <p>
-            Open to senior QA and SDET roles in Egypt, the Gulf and remote teams
-            worldwide.
-          </p>
-          <div className="flex flex-wrap gap-6 items-center">
-            <a href="mailto:mostafamamdou675@gmail.com">
+        <section id="contact" className="split">
+          <div>
+            <h2>Get in touch</h2>
+            <p>
+              I’m open to senior QA and SDET roles in Egypt, the Gulf and remote
+              teams worldwide. If you’re hiring, I’d love to hear what your team
+              is building.
+            </p>
+          </div>
+          <div>
+            <a className="email" href="mailto:mostafamamdou675@gmail.com">
               mostafamamdou675@gmail.com
             </a>
-            <a href="tel:+201100430524">+20 1100 430 524</a>
-            <a href={gh}>GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/mostafa-mamdouhh">
-              LinkedIn ↗
-            </a>
+            <div className="actions">
+              <a href="tel:+201100430524">+20 1100 430 524</a>
+              <a href={gh}>GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/mostafa-mamdouhh">
+                LinkedIn ↗
+              </a>
+            </div>
             {cv}
           </div>
         </section>
