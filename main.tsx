@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { ArrowUpRight, ArrowDown, Download, Menu, X, Plus } from "lucide-react";
 import { CheckoutNote } from "./CheckoutNote";
 import { cases } from "./cases";
@@ -18,6 +18,11 @@ const cv = (
 );
 function App() {
   const [open, set] = useState(false);
+  useLayoutEffect(() => {
+    // A shared fragment can arrive before React has mounted the target.
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
   const total = reports.reduce((a, r) => a + r.pass + r.fail, 0),
     passed = reports.reduce((a, r) => a + r.pass, 0);
   return (

@@ -107,6 +107,16 @@ try {
     `${verifiedPasses} passed`,
   );
   await reportPage.close();
+  for (const id of ["walkthrough", "reports", "checkout"]) {
+    const direct = await c.newPage();
+    await direct.goto(new URL("#" + id, p.url()).href);
+    const target = direct.locator("#" + id);
+    await target.waitFor();
+    await direct.evaluate(() => document.fonts.ready);
+    const box = await target.boundingBox();
+    assert(box && box.y >= -100 && box.y < 200, "Direct link to " + id);
+    await direct.close();
+  }
   const tour = p.locator("#walkthrough video");
   const media = await tour.evaluate(async (video) => {
     await video.play();
