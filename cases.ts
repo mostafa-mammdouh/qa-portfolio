@@ -31,8 +31,8 @@ export const cases = [
     paragraphs: [
       "In the Java demo, the API tests create bookings while Selenium runs a checkout. If either test closes a session the other one needs, I can’t trust a failure from a parallel run.",
       "The suites share configuration and reporting. Each browser thread has its own driver, and the API client builds a fresh request specification for each call. Before deleting a booking, the test checks that it owns the record.",
-      "Both smoke checks and all eight web and API regression checks passed locally. The smoke checks overlap with regression. The Appium test still needs an Android emulator.",
-      "Before adding mobile to the parallel run, I’d deliberately fail a device test and check that the screenshot belongs to that test and the next session starts cleanly.",
+      "In the first CI run, the Appium test timed out looking for Views. I changed it to scroll through the list and check for both Animation and Buttons after opening the menu.",
+      "All eight web and API checks passed alongside the Android check. Keeping the emulator in a separate job lets me see which platform failed without rerunning the others.",
     ],
   },
 ];

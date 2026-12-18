@@ -2,30 +2,34 @@
   {
     "repo": "unified-qa-automation-framework",
     "name": "One Java suite for web, API and mobile",
-    "description": "I wanted to run a checkout and a booking test at the same time without either test getting in the other’s way. The web and API tests have run. The Android test still needs an emulator.",
+    "description": "I run a checkout in Chrome while a second test creates and updates a booking. A separate Appium test opens the Views menu in ApiDemos on an Android emulator.",
     "arch": "TestNG runs the classes in parallel. Each thread gets its own Selenium or Appium driver. A listener saves a screenshot for Allure when a browser test fails.",
-    "command": "mvn test",
-    "coverage": "Chrome · Booking CRUD and authentication · Android unverified",
-    "seconds": 10.2,
+    "command": "mvn test  # Chrome and API\nmvn test -Dgroups=mobile  # requires Appium and ApiDemos",
+    "coverage": "Chrome · Restful Booker · Android 14 emulator",
+    "seconds": 174,
     "date": "2026-12-18",
     "live": true,
-    "pass": 8,
+    "pass": 9,
     "fail": 0,
-    "skip": 0
+    "skip": 0,
+    "run": "https://github.com/mostafa-mammdouh/unified-qa-automation-framework/actions/runs/50323289896",
+    "duration": "Android 147s · Web and API 27s"
   },
   {
     "repo": "playwright-automation-framework",
-    "name": "Guest checkout in Playwright",
+    "name": "Guest and signed-in shopping with Playwright",
     "description": "What happens when a guest buys two of the same item? I check the price for both items, then make sure the store asks the shopper to sign in before checkout.",
-    "arch": "A TypeScript fixture opens the shop. Chromium, Firefox and WebKit use the same product data. Another test compares the product with the catalog API. Restoring a signed-in session requires a demo account.",
+    "arch": "A TypeScript fixture opens the shop. I also log in with a demo account, restore the session in a fresh browser context and reload the page. Each browser has to stay signed in.",
     "command": "npm ci && npx playwright install --with-deps && npm test",
-    "coverage": "Chromium and WebKit · Product list API · Two account checks skipped",
-    "seconds": 23.91,
+    "coverage": "Chromium, Firefox and WebKit · Sign-in, checkout and catalog API",
+    "seconds": 59,
     "date": "2026-12-18",
     "live": true,
-    "pass": 10,
+    "pass": 18,
     "fail": 0,
-    "skip": 2
+    "skip": 0,
+    "run": "https://github.com/mostafa-mammdouh/playwright-automation-framework/actions/runs/50322581097",
+    "duration": "59s"
   },
   {
     "repo": "rest-assured-api-framework",
@@ -34,12 +38,14 @@
     "arch": "TestNG supplies 0, 1 and 275. The Java client creates a booking, reads it back, changes the price and checks it again. It verifies ownership before deletion, then checks that the booking is gone.",
     "command": "mvn test",
     "coverage": "Restful Booker · GET, POST, PUT, DELETE · Schema and latency",
-    "seconds": 15.33,
+    "seconds": 13,
     "date": "2026-12-18",
     "live": true,
     "pass": 6,
     "fail": 0,
-    "skip": 0
+    "skip": 0,
+    "run": "https://github.com/mostafa-mammdouh/rest-assured-api-framework/actions/runs/50322466024",
+    "duration": "13s"
   },
   {
     "repo": "manual-testing-portfolio",
@@ -48,11 +54,13 @@
     "arch": "The plan pairs risks with numbered cases. A Chromium script replays the steps and records what happened alongside what I expected. The exploratory session is still open.",
     "command": "npm ci && npx playwright install --with-deps chromium && npm test",
     "coverage": "Chromium · SauceDemo · Sequential replay",
-    "seconds": 18.32,
+    "seconds": 52,
     "date": "2026-12-18",
     "live": true,
     "pass": 55,
     "fail": 0,
-    "skip": 0
+    "skip": 0,
+    "run": "https://github.com/mostafa-mammdouh/manual-testing-portfolio/actions/runs/50322298365",
+    "duration": "52s"
   }
 ]

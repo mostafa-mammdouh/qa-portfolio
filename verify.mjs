@@ -62,6 +62,43 @@ try {
         assert.equal(bytes.subarray(0, 4).toString(), "%PDF");
     }
   }
+  // Check each published snapshot against the corresponding project row.
+  const rows = p.locator(".runs article");
+  assert.equal(await rows.count(), 4);
+  const reportPage = await c.newPage();
+  for (const row of await rows.all()) {
+    const project = row.locator("a").first();
+    const url = new URL(await project.getAttribute("href"), p.url()).href;
+    await reportPage.goto(url);
+    assert.equal(
+      await reportPage.locator("main b").innerText(),
+      await row.locator("strong").innerText(),
+    );
+    assert.equal(
+      await reportPage.locator("a").first().getAttribute("href"),
+      await row.locator("a").last().getAttribute("href"),
+    );
+    const count = parseInt(await row.locator("strong").innerText(), 10);
+    assert.equal(await reportPage.locator("tbody tr").count(), count);
+    assert(
+      (await reportPage.locator("td:last-child").allTextContents()).every(
+        (x) => x === "passed",
+      ),
+    );
+    await reportPage.setViewportSize({ width: 320, height: 800 });
+    assert(
+      await reportPage.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      url,
+    );
+    const scan = await new AxeBuilder({ page: reportPage }).analyze();
+    assert.deepEqual(
+      scan.violations.map((v) => v.id),
+      [],
+    );
+  }
+  await reportPage.close();
   const download = p.waitForEvent("download");
   await p.locator("a[download]").first().click();
   assert.equal((await download).suggestedFilename(), "Mostafa-Mamdouh.pdf");

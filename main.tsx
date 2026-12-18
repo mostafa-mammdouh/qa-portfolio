@@ -258,11 +258,14 @@ function App() {
         <section id="reports">
           <h2>Test reports</h2>
           <p>
-            These local runs include {total} executed checks. {passed} passed,{" "}
-            {total - passed} failed and{" "}
-            {reports.reduce((a, r) => a + r.skip, 0)} were skipped. The pass
-            rate was {((passed / total) * 100).toFixed(0)}% for the checks that
-            ran. The two Java suites share booking tests.
+            GitHub Actions ran {total} checks across four projects. The totals
+            include the same booking scenarios in both Java suites and a browser
+            replay of the manual plan.
+          </p>
+          <p className="totals">
+            <strong>{passed} passed</strong> · {total - passed} failed ·{" "}
+            {reports.reduce((sum, r) => sum + r.skip, 0)} skipped ·{" "}
+            {((passed / total) * 100).toFixed(0)}% pass rate
           </p>
           <div className="runs">
             {reports.map((r, i) => (
@@ -276,28 +279,18 @@ function App() {
                     {r.pass} passed · {r.fail} failed · {r.skip} skipped
                   </strong>
                   <p>
-                    {r.seconds}s · {r.date}
+                    {r.duration} · {r.date}
                   </p>
                 </div>
-                <a href={gh + "/" + r.repo + "/actions"}>CI history ↗</a>
+                <a href={r.run} aria-label={r.name + " · CI run ↗"}>
+                  CI run ↗
+                </a>
               </article>
             ))}
           </div>
           <p>
-            Firefox crashed locally, so I checked the full Playwright run on
-            GitHub Actions. Across Chromium, Firefox and WebKit,{" "}
-            <a
-              href={
-                gh + "/playwright-automation-framework/actions/runs/50307720101"
-              }
-            >
-              15 checks passed and 3 were skipped
-            </a>
-            . The skipped checks need a signed-in account.
-          </p>
-          <p>
-            The booking tests ran locally with a demo login. Without that login,
-            GitHub Actions skips the three price cases in each Java suite.
+            Times include job setup. Each report links to the exact commit and
+            run so you can check the results against the code.
           </p>
         </section>
         <section id="contact" className="split">

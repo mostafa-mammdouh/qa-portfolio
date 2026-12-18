@@ -12,7 +12,7 @@ One checkout test reported the wrong page title and the right order total. [Here
 
 ## Projects you can run
 
-- [Web, API and mobile tests in Java](https://github.com/mostafa-mammdouh/unified-qa-automation-framework). The Android test still needs a device run.
+- [Web, API and mobile tests in Java](https://github.com/mostafa-mammdouh/unified-qa-automation-framework). Appium runs on an Android 14 emulator in GitHub Actions.
 - [Guest checkout across three browsers](https://github.com/mostafa-mammdouh/playwright-automation-framework). Playwright and TypeScript.
 - [Creating, changing and deleting a booking](https://github.com/mostafa-mammdouh/rest-assured-api-framework). REST Assured and TestNG.
 - [A manual test plan for SauceDemo](https://github.com/mostafa-mammdouh/manual-testing-portfolio). Includes a browser replay of 55 checks.
