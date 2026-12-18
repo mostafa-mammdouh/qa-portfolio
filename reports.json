@@ -1,0 +1,58 @@
+[
+  {
+    "repo": "unified-qa-automation-framework",
+    "name": "Unified QA automation",
+    "description": "A single Java project checks SauceDemo checkout and Restful Booker reservations. Android execution is pending.",
+    "arch": "TestNG runs independent classes in parallel. A thread-local factory owns Selenium and Appium sessions. A listener captures failures for Allure.",
+    "command": "mvn test",
+    "coverage": "Chrome \u00b7 Booking CRUD and authentication \u00b7 Android unverified",
+    "seconds": 10.2,
+    "date": "2026-12-18",
+    "live": true,
+    "pass": 8,
+    "fail": 0,
+    "skip": 0
+  },
+  {
+    "repo": "playwright-automation-framework",
+    "name": "Playwright storefront",
+    "description": "Search for a product, change its quantity and check the guest checkout gate on Automation Exercise.",
+    "arch": "TypeScript fixtures inject a shop page object. Browser projects share product data and run independently. Authentication state stays in memory.",
+    "command": "npm ci && npx playwright install --with-deps && npm test",
+    "coverage": "Chromium and WebKit \u00b7 Product list API \u00b7 Two account checks skipped",
+    "seconds": 23.91,
+    "date": "2026-12-18",
+    "live": true,
+    "pass": 10,
+    "fail": 0,
+    "skip": 2
+  },
+  {
+    "repo": "rest-assured-api-framework",
+    "name": "REST Assured API",
+    "description": "Verify booking contracts, authentication and a complete reservation lifecycle at prices of 0, 1 and 275.",
+    "arch": "A reusable REST Assured client maps JSON to Java records. TestNG supplies prices and each case checks ownership before cleanup.",
+    "command": "mvn test",
+    "coverage": "Restful Booker \u00b7 GET, POST, PUT, DELETE \u00b7 Schema and latency",
+    "seconds": 15.33,
+    "date": "2026-12-18",
+    "live": true,
+    "pass": 6,
+    "fail": 0,
+    "skip": 0
+  },
+  {
+    "repo": "manual-testing-portfolio",
+    "name": "Manual testing portfolio",
+    "description": "Follow 55 browser-assisted checks from invalid login through checkout, with risk priorities and a release recommendation.",
+    "arch": "The test plan maps requirements to ordered cases. A Chromium script replays each step and records expected and observed results in run.json.",
+    "command": "npm ci && npx playwright install --with-deps chromium && npm test",
+    "coverage": "Chromium \u00b7 SauceDemo \u00b7 Sequential replay",
+    "seconds": 18.32,
+    "date": "2026-12-18",
+    "live": true,
+    "pass": 55,
+    "fail": 0,
+    "skip": 0
+  }
+]
